@@ -8,7 +8,11 @@ exports.adminLogin = async (req, res) => {
   try {
     const { email, password } = req.value || req.body;
 
-    const admin = await Admin.findOne({ email: email.toUpperCase() });
+    const normalizedEmail = email.trim().toUpperCase();
+
+    const admin = await Admin.findOne({
+      email: normalizedEmail
+    });
     if (!admin) {
       return res.status(401).json({ success: false, message: "INVALID ACCESS CREDENTIALS" });
     }
